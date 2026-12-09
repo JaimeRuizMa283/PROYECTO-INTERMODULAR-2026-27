@@ -18,4 +18,14 @@ import androidx.room.Index
         Index(value=["idPotencia"])
     ]
 )
-data class Bateria()
+data class Bateria(
+    @PrimaryKey(autoGenerate = true)
+    val idBateria: Int=0,
+
+    val capacidad: Double,
+    val consumo: Double,
+    val porcentajeInicial: Double,
+    val porcentajeFinal: Double,
+
+    val idPotencia: Int
+)
