@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6d1172b0-c04d-4a48-98cd-697bae117147" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/es/maestre/aplicacioncocheselectricos/data/entity/Calculadora.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.5.0/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.5.0/fileHashes/fileHashes.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/es/maestre/aplicacioncocheselectricos/data/dao/CocheElectricoDao.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/es/maestre/aplicacioncocheselectricos/data/dao/PotenciaDao.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/es/maestre/aplicacioncocheselectricos/data/entity/Bateria.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/es/maestre/aplicacioncocheselectricos/data/entity/Bateria.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +27,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Kotlin Data Class" />
+        <option value="Kotlin Interface" />
       </list>
     </option>
   </component>
@@ -59,6 +57,11 @@
     &quot;last_opened_file_path&quot;: &quot;C:/Users/B15-10M/PROYECTO-INTERMODULAR-2026-27/AplicacionCochesElectricos&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
+      <recent name="es.maestre.aplicacioncocheselectricos.data.dao" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="AplicacionCochesElectricos.app" />
