@@ -1,5 +1,6 @@
 package es.maestre.aplicacioncocheselectricos.ui
 
+import android.database.sqlite.SQLiteConstraintException
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -15,11 +16,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +56,16 @@ fun PantallaCoches (
         mutableStateOf(false)
     }
     val scope = rememberCoroutineScope()
+    fun limpiarCampos() {
+        marca=""
+        modelo=""
+        matricula=""
+        motor=""
+        kwhNetos=""
+        email=""
+        error=""
+        cocheSeleccionado=null
+    }
     Column(modifier = modifier
         .fillMaxSize()
         .padding(16.dp)
@@ -134,6 +149,63 @@ fun PantallaCoches (
         ) {
             Text("Añadir")
         }
+        Button(
+            onClick={
+                val seleccionado=cocheSeleccionado
+                val kwh=kwhNetos.toDoubleOrNull()
+
+                if (seleccionado==null) {
+                    error="Debes seleccionar un coche"
+                } else if (
+                    marca.isBlank() ||
+                    modelo.isBlank() ||
+                    matricula.isBlank() ||
+                    motor.isBlank() ||
+                    email.isBlank()
+                ) {
+                    error="Debes rellenar todos los campos"
+                } else if (kwh==null || !kwh.isFinite() || kwh<=0) {
+                    error="La capacidad debe ser mayor que 0"
+                } else {
+                    val cocheModificado= seleccionado.copy(
+                        marca=marca,
+                        modelo=modelo,
+                        matricula=matricula,
+                        motor=motor,
+                        kwhNetos=kwh,
+                        email=email
+                    )
+                    scope.launch {
+                        dao.modificar(cocheModificado)
+                        limpiarCampos()
+                    }
+                }
+            },
+            enabled=cocheSeleccionado!=null,
+            modifier=Modifier.fillMaxWidth()
+        ) {
+            Text("Modificar")
+        }
+        Button(
+            onClick={
+                mostrarConfirmacion=true
+            },
+            enabled=cocheSeleccionado!=null,
+            colors= ButtonDefaults.buttonColors(
+                containerColor=MaterialTheme.colorScheme.error
+            ),
+            modifier=Modifier.fillMaxWidth()
+        ) {
+            Text("Eliminar")
+        }
+        OutlinedButton(
+            onClick= {
+                limpiarCampos()
+            },
+            modifier=Modifier.fillMaxWidth()
+        ) {
+            Text("Limpiar")
+        }
         if (error.isNotEmpty()) {
             Text(
                 text=error,
@@ -145,16 +217,71 @@ fun PantallaCoches (
         ) {
             items(coches) { coche ->
 
-                CocheItem(coche)
+                CocheItem(
+                    coche=coche,
+                    onClick={
+                        cocheSeleccionado=coche
+                        marca=coche.marca
+                        modelo=coche.modelo
+                        matricula=coche.matricula
+                        motor=coche.motor
+                        kwhNetos=coche.kwhNetos.toString()
+                        email=coche.email
+                    }
+                )
             }
         }
+    }
+    if (mostrarConfirmacion) {
+        AlertDialog(
+            onDismissRequest={
+                mostrarConfirmacion=false
+            },
+            title= {
+                Text("Eliminar coche")
+            },
+            text= {
+                Text("¿Estás seguro de que quieres eliminar "+"${cocheSeleccionado?.marca} ${cocheSeleccionado?.modelo}?")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick={
+                        val seleccionado = cocheSeleccionado
+                        mostrarConfirmacion=false
+
+                        if (seleccionado!=null) {
+                            scope.launch {
+                                try {
+                                    dao.eliminar(seleccionado)
+                                    limpiarCampos()
+                                } catch (e: SQLiteConstraintException) {
+                                    error = "El coche tiene registros asociados"
+                                }
+                            }
+                        }
+                    }
+                ) {
+                    Text("Eliminar")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick={
+                        mostrarConfirmacion=false
+                    }
+                ) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 }
 
 @Composable
-fun CocheItem(coche: CocheElectrico) {
+fun CocheItem(coche: CocheElectrico, onClick: () -> Unit) {
    Card(
-       modifier=Modifier.fillMaxWidth()
+       modifier=Modifier.fillMaxWidth(),
+       onClick=onClick
    ) {
        Row(
            modifier= Modifier
