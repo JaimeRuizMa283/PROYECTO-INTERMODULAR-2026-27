@@ -12,13 +12,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import es.maestre.aplicacioncocheselectricos.data.database.AppDatabase
 import es.maestre.aplicacioncocheselectricos.ui.theme.AplicacionCochesElectricosTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val database=AppDatabase.obtenerInstancia(this)
+        val database= AppDatabase.obtenerInstancia(this)
         setContent {
             MaterialTheme {
                 PantallaCoches(database.cocheElectricoDao())

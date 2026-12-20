@@ -7,6 +7,7 @@ import es.maestre.aplicacioncocheselectricos.data.entity.CocheElectrico
 
 import es.maestre.aplicacioncocheselectricos.data.entity.*
 import es.maestre.aplicacioncocheselectricos.data.dao.*
+import androidx.room.RoomDatabase
 
 @Database(
     entities = [
@@ -19,7 +20,7 @@ import es.maestre.aplicacioncocheselectricos.data.dao.*
     version=1,
     exportSchema = false
 )
-abstract class AppDatabase {
+abstract class AppDatabase: RoomDatabase() {
     abstract fun cocheElectricoDao(): CocheElectricoDao
 
     abstract fun potenciaDao(): PotenciaDao
