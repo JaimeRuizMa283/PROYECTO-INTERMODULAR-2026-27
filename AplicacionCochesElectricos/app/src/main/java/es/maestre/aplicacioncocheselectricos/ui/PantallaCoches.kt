@@ -44,6 +44,12 @@ fun PantallaCoches (
     var kwhNetos by remember { mutableStateOf("")}
     var email by remember { mutableStateOf("")}
     var error by remember { mutableStateOf("")}
+    var cocheSeleccionado by remember {
+        mutableStateOf<CocheElectrico?>(null)
+    }
+    var mostrarConfirmacion by remember {
+        mutableStateOf(false)
+    }
     val scope = rememberCoroutineScope()
     Column(modifier = modifier
         .fillMaxSize()
