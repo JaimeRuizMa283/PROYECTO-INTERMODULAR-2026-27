@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import es.maestre.aplicacioncocheselectricos.data.database.AppDatabase
+import es.maestre.aplicacioncocheselectricos.ui.PantallaCoches
+import es.maestre.aplicacioncocheselectricos.ui.PantallaPrincipal
 import es.maestre.aplicacioncocheselectricos.ui.theme.AplicacionCochesElectricosTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,8 +23,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val database= AppDatabase.obtenerInstancia(this)
         setContent {
-            MaterialTheme {
-                PantallaCoches(database.cocheElectricoDao())
+            AplicacionCochesElectricosTheme {
+                Scaffold(
+                    modifier=Modifier.fillMaxSize()
+                ) {
+                    innerPadding ->
+                    PantallaPrincipal(
+                        database=database,
+                        modifier=Modifier.padding(innerPadding)
+                    )
+                }
             }
         }
     }
