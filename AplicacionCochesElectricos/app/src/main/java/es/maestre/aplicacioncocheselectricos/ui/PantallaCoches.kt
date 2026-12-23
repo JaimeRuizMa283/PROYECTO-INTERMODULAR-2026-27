@@ -33,6 +33,8 @@ import androidx.compose.runtime.setValue
 import es.maestre.aplicacioncocheselectricos.data.entity.CocheElectrico
 import es.maestre.aplicacioncocheselectricos.ui.CocheItem
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun PantallaCoches (
@@ -55,6 +57,7 @@ fun PantallaCoches (
     var mostrarConfirmacion by remember {
         mutableStateOf(false)
     }
+    var mostrarDatos by remember { mutableStateOf(false)}
     val scope = rememberCoroutineScope()
     fun limpiarCampos() {
         marca=""
@@ -66,8 +69,31 @@ fun PantallaCoches (
         error=""
         cocheSeleccionado=null
     }
+    if (mostrarDatos) {
+        PantallaDatosCoches(
+            dao=dao,
+            onVolver= {
+                mostrarDatos = false
+            },
+            onSeleccionar = { coche ->
+                cocheSeleccionado = coche
+                marca = coche.marca
+                modelo = coche.modelo
+                motor=coche.motor
+                kwhNetos=coche.kwhNetos.toString()
+                email=coche.email
+
+                error=""
+
+                mostrarDatos=false
+            },
+            modifier=modifier
+        )
+        return
+    }
     Column(modifier = modifier
         .fillMaxSize()
+        .verticalScroll(rememberScrollState())
         .padding(16.dp)
     ) {
         Text(
@@ -212,24 +238,13 @@ fun PantallaCoches (
                 color=MaterialTheme.colorScheme.error
             )
         }
-        LazyColumn(
-            verticalArrangement= Arrangement.spacedBy(8.dp)
+        Button(
+            onClick = {
+                mostrarDatos = true
+            },
+            modifier=Modifier.fillMaxWidth()
         ) {
-            items(coches) { coche ->
-
-                CocheItem(
-                    coche=coche,
-                    onClick={
-                        cocheSeleccionado=coche
-                        marca=coche.marca
-                        modelo=coche.modelo
-                        matricula=coche.matricula
-                        motor=coche.motor
-                        kwhNetos=coche.kwhNetos.toString()
-                        email=coche.email
-                    }
-                )
-            }
+            Text("Ver coches registrados")
         }
     }
     if (mostrarConfirmacion) {
