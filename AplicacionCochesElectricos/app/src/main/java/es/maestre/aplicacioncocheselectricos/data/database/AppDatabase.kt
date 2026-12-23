@@ -17,7 +17,7 @@ import androidx.room.RoomDatabase
         Bateria::class,
         Calculadora::class
     ],
-    version=1,
+    version=2,
     exportSchema = false
 )
 abstract class AppDatabase: RoomDatabase() {
@@ -41,7 +41,7 @@ abstract class AppDatabase: RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "coche_electrico.db"
-                ).build()
+                ).fallbackToDestructiveMigration(true).build()
 
                 instancia=nuevaInstancia
 
