@@ -43,7 +43,6 @@ fun PantallaCoches (
 ) {
     val coches by dao.listarTodos()
         .collectAsState(initial = emptyList())
-
     var marca by remember { mutableStateOf("")}
     var modelo by remember { mutableStateOf("")}
     var matricula by remember { mutableStateOf("")}

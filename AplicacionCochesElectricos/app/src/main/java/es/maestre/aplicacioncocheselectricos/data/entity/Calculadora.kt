@@ -38,6 +38,8 @@ data class Calculadora(
     val carga: Double,
     val tiempoCarga: Double,
 
+    val precioRecarga: Double,
+    val autonomiaRecuperada: Double,
     val idMapaPuntoCarga: Int,
     val idBateria: Int,
     val idCocheElectrico: Int

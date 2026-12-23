@@ -13,7 +13,7 @@ data class MapaPuntoCarga(
     val tipoconector: String,
     val gratuito: Boolean,
     val dePago: Boolean,
-    val comentario: String,
+    val comentario: String? = null,
     val potenciaCarga: Double,
     val tipoPuntoCarga: String,
     val tiempoCarga: Double
