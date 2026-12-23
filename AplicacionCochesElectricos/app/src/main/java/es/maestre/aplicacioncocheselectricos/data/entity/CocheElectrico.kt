@@ -7,8 +7,8 @@ import androidx.room.PrimaryKey
 data class CocheElectrico(
     @PrimaryKey(true)
     val idCocheElectrico: Int = 0,
-    val modelo: String,
     val marca: String,
+    val modelo: String,
     val matricula: String,
     val motor: String,
     val kwhNetos: Double,

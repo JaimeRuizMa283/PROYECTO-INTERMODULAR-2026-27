@@ -37,12 +37,12 @@ public class CocheElectricoDao_Impl(
     this.__db = __db
     this.__insertAdapterOfCocheElectrico = object : EntityInsertAdapter<CocheElectrico>() {
       protected override fun createQuery(): String =
-          "INSERT OR ABORT INTO `COCHE_ELECTRICO` (`idCocheElectrico`,`modelo`,`marca`,`matricula`,`motor`,`kwhNetos`,`email`) VALUES (nullif(?, 0),?,?,?,?,?,?)"
+          "INSERT OR ABORT INTO `COCHE_ELECTRICO` (`idCocheElectrico`,`marca`,`modelo`,`matricula`,`motor`,`kwhNetos`,`email`) VALUES (nullif(?, 0),?,?,?,?,?,?)"
 
       protected override fun bind(statement: SQLiteStatement, entity: CocheElectrico) {
         statement.bindLong(1, entity.idCocheElectrico.toLong())
-        statement.bindText(2, entity.modelo)
-        statement.bindText(3, entity.marca)
+        statement.bindText(2, entity.marca)
+        statement.bindText(3, entity.modelo)
         statement.bindText(4, entity.matricula)
         statement.bindText(5, entity.motor)
         statement.bindDouble(6, entity.kwhNetos)
@@ -59,12 +59,12 @@ public class CocheElectricoDao_Impl(
     }
     this.__updateAdapterOfCocheElectrico = object : EntityDeleteOrUpdateAdapter<CocheElectrico>() {
       protected override fun createQuery(): String =
-          "UPDATE OR ABORT `COCHE_ELECTRICO` SET `idCocheElectrico` = ?,`modelo` = ?,`marca` = ?,`matricula` = ?,`motor` = ?,`kwhNetos` = ?,`email` = ? WHERE `idCocheElectrico` = ?"
+          "UPDATE OR ABORT `COCHE_ELECTRICO` SET `idCocheElectrico` = ?,`marca` = ?,`modelo` = ?,`matricula` = ?,`motor` = ?,`kwhNetos` = ?,`email` = ? WHERE `idCocheElectrico` = ?"
 
       protected override fun bind(statement: SQLiteStatement, entity: CocheElectrico) {
         statement.bindLong(1, entity.idCocheElectrico.toLong())
-        statement.bindText(2, entity.modelo)
-        statement.bindText(3, entity.marca)
+        statement.bindText(2, entity.marca)
+        statement.bindText(3, entity.modelo)
         statement.bindText(4, entity.matricula)
         statement.bindText(5, entity.motor)
         statement.bindDouble(6, entity.kwhNetos)
@@ -96,8 +96,8 @@ public class CocheElectricoDao_Impl(
       val _stmt: SQLiteStatement = _connection.prepare(_sql)
       try {
         val _columnIndexOfIdCocheElectrico: Int = getColumnIndexOrThrow(_stmt, "idCocheElectrico")
-        val _columnIndexOfModelo: Int = getColumnIndexOrThrow(_stmt, "modelo")
         val _columnIndexOfMarca: Int = getColumnIndexOrThrow(_stmt, "marca")
+        val _columnIndexOfModelo: Int = getColumnIndexOrThrow(_stmt, "modelo")
         val _columnIndexOfMatricula: Int = getColumnIndexOrThrow(_stmt, "matricula")
         val _columnIndexOfMotor: Int = getColumnIndexOrThrow(_stmt, "motor")
         val _columnIndexOfKwhNetos: Int = getColumnIndexOrThrow(_stmt, "kwhNetos")
@@ -107,10 +107,10 @@ public class CocheElectricoDao_Impl(
           val _item: CocheElectrico
           val _tmpIdCocheElectrico: Int
           _tmpIdCocheElectrico = _stmt.getLong(_columnIndexOfIdCocheElectrico).toInt()
-          val _tmpModelo: String
-          _tmpModelo = _stmt.getText(_columnIndexOfModelo)
           val _tmpMarca: String
           _tmpMarca = _stmt.getText(_columnIndexOfMarca)
+          val _tmpModelo: String
+          _tmpModelo = _stmt.getText(_columnIndexOfModelo)
           val _tmpMatricula: String
           _tmpMatricula = _stmt.getText(_columnIndexOfMatricula)
           val _tmpMotor: String
@@ -120,7 +120,7 @@ public class CocheElectricoDao_Impl(
           val _tmpEmail: String
           _tmpEmail = _stmt.getText(_columnIndexOfEmail)
           _item =
-              CocheElectrico(_tmpIdCocheElectrico,_tmpModelo,_tmpMarca,_tmpMatricula,_tmpMotor,_tmpKwhNetos,_tmpEmail)
+              CocheElectrico(_tmpIdCocheElectrico,_tmpMarca,_tmpModelo,_tmpMatricula,_tmpMotor,_tmpKwhNetos,_tmpEmail)
           _result.add(_item)
         }
         _result
@@ -138,8 +138,8 @@ public class CocheElectricoDao_Impl(
         var _argIndex: Int = 1
         _stmt.bindLong(_argIndex, id.toLong())
         val _columnIndexOfIdCocheElectrico: Int = getColumnIndexOrThrow(_stmt, "idCocheElectrico")
-        val _columnIndexOfModelo: Int = getColumnIndexOrThrow(_stmt, "modelo")
         val _columnIndexOfMarca: Int = getColumnIndexOrThrow(_stmt, "marca")
+        val _columnIndexOfModelo: Int = getColumnIndexOrThrow(_stmt, "modelo")
         val _columnIndexOfMatricula: Int = getColumnIndexOrThrow(_stmt, "matricula")
         val _columnIndexOfMotor: Int = getColumnIndexOrThrow(_stmt, "motor")
         val _columnIndexOfKwhNetos: Int = getColumnIndexOrThrow(_stmt, "kwhNetos")
@@ -148,10 +148,10 @@ public class CocheElectricoDao_Impl(
         if (_stmt.step()) {
           val _tmpIdCocheElectrico: Int
           _tmpIdCocheElectrico = _stmt.getLong(_columnIndexOfIdCocheElectrico).toInt()
-          val _tmpModelo: String
-          _tmpModelo = _stmt.getText(_columnIndexOfModelo)
           val _tmpMarca: String
           _tmpMarca = _stmt.getText(_columnIndexOfMarca)
+          val _tmpModelo: String
+          _tmpModelo = _stmt.getText(_columnIndexOfModelo)
           val _tmpMatricula: String
           _tmpMatricula = _stmt.getText(_columnIndexOfMatricula)
           val _tmpMotor: String
@@ -161,7 +161,7 @@ public class CocheElectricoDao_Impl(
           val _tmpEmail: String
           _tmpEmail = _stmt.getText(_columnIndexOfEmail)
           _result =
-              CocheElectrico(_tmpIdCocheElectrico,_tmpModelo,_tmpMarca,_tmpMatricula,_tmpMotor,_tmpKwhNetos,_tmpEmail)
+              CocheElectrico(_tmpIdCocheElectrico,_tmpMarca,_tmpModelo,_tmpMatricula,_tmpMotor,_tmpKwhNetos,_tmpEmail)
         } else {
           _result = null
         }
